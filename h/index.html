@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18202C">
+<title>幕政改革から開国へ｜日本史一問一答</title>
+<meta name="description" content="江戸時代後期（田沼・寛政・天保・化政文化・開国）の一問一答。苦手問題をブラウザに記録して復習できます。">
+<style>
+:root{
+  --paper:#EFEADF;
+  --paper2:#FBF8F0;
+  --ink:#18202C;
+  --ink2:#4C5462;
+  --ink3:#8B8577;
+  --rule:#D9D2C3;
+  --beni:#AE3B2B;
+  --beni-soft:#F4E4DE;
+  --ai:#29465F;
+  --ai-soft:#E4EAF0;
+  --gold:#A07C2C;
+  --ok:#2F6B4F;
+  --u1:#29465F;
+  --u2:#8C5A2B;
+  --u3:#4C6B45;
+  --u4:#7A3B52;
+  --u5:#3F5E6B;
+  --u6:#8A3A2C;
+  --radius:3px;
+  --sans: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background-color:var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(24,32,44,.022) 0 1px, transparent 1px 4px),
+    radial-gradient(120% 80% at 50% 0%, #F6F2E8 0%, var(--paper) 60%);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(24px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+.view{display:none;flex-direction:column;flex:1}
+.view.active{display:flex}
+
+/* ---------- masthead ---------- */
+.masthead{padding:22px 2px 0}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--beni)}
+h1{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.35;letter-spacing:.04em;margin:8px 0 4px}
+.lede{font-size:12px;color:var(--ink2);margin:0;letter-spacing:.02em}
+.lede b{font-weight:600;color:var(--ink)}
+
+/* ---------- era strip ---------- */
+.eras{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0 0}
+.era{position:relative;text-align:left;padding:9px 10px 10px;background:rgba(255,255,255,.45);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:1px;transition:background .15s,transform .15s,box-shadow .15s;opacity:.6}
+.era .code{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:var(--ink3);line-height:1.2}
+.era .nm{display:block;font-size:11.5px;line-height:1.3;color:var(--ink);margin-top:3px;font-weight:600;letter-spacing:.02em}
+.era .bar{display:block;height:2px;margin-top:8px;background:var(--rule)}
+.era .bar i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.era.on{opacity:1;background:var(--paper2);box-shadow:0 1px 0 rgba(24,32,44,.06)}
+.era.off{opacity:.3}
+.era:active{transform:translateY(1px)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.stat{padding:12px 2px 13px;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:none}
+.stat .n{font-family:var(--mono);font-size:25px;line-height:1.1;letter-spacing:-.02em;display:block}
+.stat .l{font-size:10px;letter-spacing:.12em;color:var(--ink3);display:block;margin-top:3px}
+.stat.warn .n{color:var(--beni)}
+.stat.good .n{color:var(--ok)}
+
+/* ---------- home actions ---------- */
+.actions{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 16px;border-radius:var(--radius);font-weight:600;font-size:15px;letter-spacing:.04em;transition:transform .1s,filter .15s;border:1px solid transparent}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn-primary{background:var(--ink);color:var(--paper2)}
+.btn-primary .k{font-family:var(--mono);font-size:11px;font-weight:400;opacity:.6;margin-left:2px}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-soft{background:var(--beni-soft);color:var(--beni);border-color:#E4C9C0}
+.btn .cnt{font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:20px;background:rgba(174,59,43,.12)}
+.btn-small{min-height:42px;font-size:13px;font-weight:500}
+.link{font-size:12px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;align-self:center;padding:10px}
+.howto{margin-top:20px;padding:14px 0 0;border-top:1px solid var(--rule)}
+.howto .hl{font-size:10px;letter-spacing:.18em;color:var(--beni);font-family:var(--mono)}
+.howto p{font-size:12px;line-height:1.85;color:var(--ink2);margin:5px 0 0}
+.howto b{font-weight:600;color:var(--ink)}
+.foot{margin-top:16px;font-size:10.5px;color:var(--ink3);line-height:1.6;border-top:1px solid var(--rule);padding-top:10px}
+.foot a{color:inherit}
+
+/* ---------- study ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+.iconbtn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:rgba(255,255,255,.5);font-size:16px;flex:none}
+.topmeta{flex:1;min-width:0}
+.topmeta .u{font-size:10px;letter-spacing:.12em;color:var(--ink3);font-family:var(--mono)}
+.topmeta .t{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.counter{font-family:var(--mono);font-size:11px;color:var(--ink2);flex:none}
+.progress{height:2px;background:var(--rule);margin-bottom:16px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
+
+.cardwrap{position:relative;flex:1;display:flex;align-items:center;overflow-y:auto;padding:2px 0}
+.card{position:relative;width:100%;background:var(--paper2);border:1px solid var(--rule);border-radius:var(--radius);padding:24px 20px 22px;box-shadow:0 1px 0 rgba(24,32,44,.05),0 12px 30px -26px rgba(24,32,44,.5);overflow:hidden;display:flex;flex-direction:column}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--ai))}
+.card .badge{display:flex;align-items:center;gap:7px;margin-bottom:14px}
+.tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;padding:2px 7px;border:1px solid var(--c);color:var(--c);border-radius:1px;background:rgba(255,255,255,.5)}
+.tag.rev{border-color:var(--beni);color:var(--beni)}
+.qtext{font-family:var(--serif);font-size:21px;line-height:1.72;letter-spacing:.015em;margin:0;font-weight:600}
+.qtext .blank{display:inline-block;min-width:2.2em;border-bottom:1.5px solid var(--ink);margin:0 .15em;color:transparent}
+.answer{display:none;margin-top:20px;padding-top:16px;border-top:1px dashed #C9C1AF}
+.answer .lab{font-size:10px;letter-spacing:.18em;color:var(--beni);font-family:var(--mono)}
+.answer .atext{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.5;margin:5px 0 0;letter-spacing:.03em}
+.answer .note{font-size:12.5px;color:var(--ink2);line-height:1.75;margin:10px 0 0;padding-left:10px;border-left:2px solid var(--rule)}
+.card.revealed .answer{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.reveal-wrap{margin-top:26px}
+.stamp{position:absolute;top:14px;right:16px;width:58px;height:58px;border:2.5px double var(--beni);border-radius:3px;display:grid;place-items:center;color:var(--beni);font-family:var(--serif);font-size:26px;font-weight:700;transform:rotate(-11deg) scale(.4);opacity:0;pointer-events:none;background:rgba(251,248,240,.6)}
+.stamp.show{animation:stampIn .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-22deg) scale(1.9)}60%{opacity:.9;transform:rotate(-11deg) scale(.94)}100%{opacity:.88;transform:rotate(-11deg) scale(1)}}
+
+/* ---------- judge bar ---------- */
+.judge{display:none;gap:8px;padding-top:16px;margin-top:auto}
+.judge.on{display:grid;grid-template-columns:1fr 1.25fr}
+.judge button{min-height:56px;border-radius:var(--radius);font-weight:700;font-size:14px;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid}
+.judge .sub{font-size:9.5px;font-weight:400;letter-spacing:.06em;opacity:.7}
+.j-ng{background:var(--paper2);border-color:#DCC3BB;color:var(--beni)}
+.j-ok{background:var(--ink);border-color:var(--ink);color:var(--paper2)}
+
+/* ---------- result ---------- */
+.result{margin:auto 0;text-align:center;padding:20px 0 10px}
+.result .big{font-family:var(--mono);font-size:64px;line-height:1;letter-spacing:-.04em}
+.result .big span{font-size:20px;color:var(--ink3)}
+.result .cap{font-size:12px;color:var(--ink3);letter-spacing:.14em;margin-top:6px}
+.result .split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 0}
+.result .split div{background:var(--paper2);padding:12px}
+.result .split .n{font-family:var(--mono);font-size:22px}
+.result .split .l{font-size:10px;color:var(--ink3);letter-spacing:.1em}
+.result h2{font-family:var(--serif);font-size:22px;margin:22px 0 0;letter-spacing:.04em}
+
+/* ---------- settings sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:40;display:none}
+.sheet.open{display:block}
+.sheet .scrim{position:absolute;inset:0;background:rgba(24,32,44,.45);animation:fade .2s}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--ink);border-radius:10px 10px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{font-family:var(--serif);font-size:17px;margin:0 0 2px;letter-spacing:.04em}
+.sheet .hint{font-size:11px;color:var(--ink3);margin:0 0 16px}
+.field{margin-bottom:18px}
+.field .fl{font-size:11px;letter-spacing:.12em;color:var(--ink3);display:block;margin-bottom:7px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.seg button{background:var(--paper2);padding:11px 6px;font-size:13px}
+.seg button.on{background:var(--ink);color:var(--paper2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:7px 11px;border:1px solid var(--rule);background:var(--paper2);border-radius:20px;color:var(--ink2)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper2)}
+.reset{font-size:12px;color:var(--beni);text-decoration:underline;text-underline-offset:3px}
+.sheet .close{margin-top:6px}
+
+/* ---------- empty ---------- */
+.empty{margin:auto;text-align:center;padding:40px 10px}
+.empty .ico{font-family:var(--serif);font-size:40px;color:var(--rule)}
+.empty p{font-size:13px;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:var(--ink);color:var(--paper2);font-size:12px;padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:360px){
+  h1{font-size:23px}
+  .qtext{font-size:17.5px}
+  .era .nm{font-size:8.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= HOME ================= -->
+  <section class="view active" id="view-home">
+    <header class="masthead">
+      <div class="eyebrow">日本史 一問一答 ・ 江戸後期</div>
+      <h1>幕政改革から<br>開国へ</h1>
+      <p class="lede">田沼・寛政・天保・化政文化・開国。<b>プリント NO.43–48</b> の内容を、一問一答で端から確認する。</p>
+    </header>
+
+    <div class="eras" id="eras"></div>
+
+    <div class="stats">
+      <div class="stat good"><span class="n" id="st-ok">0</span><span class="l">覚えた</span></div>
+      <div class="stat warn"><span class="n" id="st-ng">0</span><span class="l">要復習</span></div>
+      <div class="stat"><span class="n" id="st-new">0</span><span class="l">未挑戦</span></div>
+    </div>
+
+    <div class="howto">
+      <span class="hl">HOW TO</span>
+      <p>答えを見る →「わかった／わからない」を選ぶだけ。<b>わからない問題は自動で記録</b>され、復習ボタンからまとめて解き直せます。単元タイルをタップすると、その単元を出題から外せます。</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-start">学習をはじめる <span class="k" id="start-count"></span></button>
+      <button class="btn btn-soft" id="btn-review">わからなかった問題を復習 <span class="cnt" id="review-count">0</span></button>
+      <button class="link" id="btn-settings">出題の設定・記録のリセット</button>
+    </div>
+
+    <p class="foot">正誤の記録はこのブラウザに保存されます（localStorage）。同じ端末・同じブラウザなら、閉じても復習リストは残ります。シークレットモードでは保存されません。</p>
+  </section>
+
+  <!-- ================= STUDY ================= -->
+  <section class="view" id="view-study">
+    <div class="topbar">
+      <button class="iconbtn" id="btn-back" aria-label="ホームに戻る">←</button>
+      <div class="topmeta">
+        <div class="u" id="card-unit">NO.43</div>
+        <div class="t" id="card-unitname">幕政の改革</div>
+      </div>
+      <div class="counter" id="counter">1 / 1</div>
+    </div>
+    <div class="progress"><i id="progress-bar"></i></div>
+
+    <div class="cardwrap">
+      <article class="card" id="card">
+        <div class="badge"><span class="tag" id="tag-mode">一問一答</span></div>
+        <h2 class="qtext" id="qtext"></h2>
+        <div class="answer" id="answer">
+          <div class="lab">ANSWER</div>
+          <p class="atext" id="atext"></p>
+          <p class="note" id="anote"></p>
+        </div>
+        <div class="stamp" id="stamp" aria-hidden="true">覚</div>
+        <div class="reveal-wrap">
+          <button class="btn btn-ghost" id="btn-reveal">答えを見る</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="judge" id="judge">
+      <button class="j-ng" id="btn-ng">わからない<span class="sub">あとで復習</span></button>
+      <button class="j-ok" id="btn-ok">わかった<span class="sub">覚えた</span></button>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="view" id="view-result">
+    <div class="result">
+      <div class="big" id="res-rate">0<span>%</span></div>
+      <div class="cap">今回の正答率</div>
+      <h2 id="res-title">おつかれさま</h2>
+      <div class="split">
+        <div><div class="n" id="res-ok">0</div><div class="l">わかった</div></div>
+        <div><div class="n" id="res-ng">0</div><div class="l">わからない</div></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-soft" id="btn-res-review">わからなかった問題を復習 <span class="cnt" id="res-review-count">0</span></button>
+      <button class="btn btn-primary" id="btn-again">もう一度この範囲を解く</button>
+      <button class="btn btn-ghost btn-small" id="btn-home2">ホームへ戻る</button>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SETTINGS SHEET ================= -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="出題の設定">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <h3>出題の設定</h3>
+    <p class="hint">設定は自動で保存されます。</p>
+
+    <div class="field">
+      <span class="fl">出題する単元</span>
+      <div class="chips" id="unit-chips"></div>
+    </div>
+
+    <div class="field">
+      <span class="fl">出題順</span>
+      <div class="seg" id="order-seg">
+        <button data-order="random">ランダム</button>
+        <button data-order="seq">番号順</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="fl">記録</span>
+      <button class="reset" id="btn-reset">学習の記録をすべて消す</button>
+    </div>
+
+    <button class="btn btn-primary close" data-close>閉じる</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const Q=[];
+/* ===== 単元1：幕政の改革（田沼・寛政・藩） NO.43 ===== */
+Q.push(
+["u1-01",1,"江戸時代中期、幕府の財政難を解決するため、農業だけでなく商業や貿易からも収入を得ようとした老中は？","田沼意次","10代将軍・徳川家治の時代に、側用人・老中として政治を進めた。"],
+["u1-02",1,"田沼意次が政治を進めたころの10代将軍は？","徳川家治",""],
+["u1-03",1,"田沼意次が政治の実権を握っていた時期を何という？","田沼時代",""],
+["u1-04",1,"商人の同業者組織で、田沼意次が公認し、運上・冥加を課したものは？","株仲間","公認する代わりに税や営業上の負担を幕府の収入とした。"],
+["u1-05",1,"株仲間などに課せられた、営業上の税や負担を何という？","運上・冥加",""],
+["u1-06",1,"特定の品物の生産・販売を幕府が管理する制度を何という？","専売制",""],
+["u1-07",1,"田沼意次が設けた専売のための座を3つ挙げよ。","銅座・真鍮座・朝鮮人参座",""],
+["u1-08",1,"田沼意次が発行し、金を中心とする貨幣制度の整備を目指した貨幣は？","南鐐二朱銀",""],
+["u1-09",1,"田沼意次が江戸・大坂の町人の出資を得て計画した干拓事業は？","印旛沼・手賀沼の干拓",""],
+["u1-10",1,"田沼政治は、それまでの政治と比べて何を重視したか？","商業や貿易を活用して収入を増やすこと","農村・年貢を重視する従来の政策とは異なる発想。"],
+["u1-11",1,"商業が発展すると、幕府にはどのようなメリットがあるか？","株仲間からの運上・冥加など、税収が増えること",""],
+["u1-12",1,"田沼意次が蝦夷地開発のため、北方の調査を行わせた人物は？","最上徳内",""],
+["u1-13",1,"ロシアとの交易の可能性を説いた人物は？","工藤平助",""],
+["u1-14",1,"工藤平助が田沼意次に献上した書物は？","『赤蝦夷風説考』",""],
+["u1-15",1,"田沼意次が長崎貿易で目指したことは？","銅や俵物の輸出を奨励し、金銀を輸入すること",""],
+["u1-16",1,"田沼政治への批判が高まった理由は？","賄賂や縁故による人事","政治の周辺の腐敗が批判された。"],
+["u1-17",1,"田沼時代の農村で進んだ現象は？","農民の階層分化と都市への人口流出、農村の荒廃",""],
+["u1-18",1,"田沼意次の子で、江戸城内で刺殺された人物は？","田沼意知",""],
+["u1-19",1,"田沼意知が刺殺された後に死去した将軍は？","徳川家治",""],
+["u1-20",1,"田沼意次が政治の中心から退いた後、進められた改革は？","寛政の改革",""],
+["u1-21",1,"寛政の改革を主導した老中は？","松平定信",""],
+["u1-22",1,"寛政の改革が行われた時の11代将軍は？","徳川家斉",""],
+["u1-23",1,"飢饉に備えて米を蓄えておく制度を何という？","囲米",""],
+["u1-24",1,"江戸に出てきた人々に、農村へ帰るよう促す政策を何という？","旧里帰農令",""],
+["u1-25",1,"無宿人などを収容し、職業訓練を行った施設を何という？","人足寄場",""],
+["u1-26",1,"江戸の町費を節約し、その一部を積み立てて災害や貧困に備えた制度は？","七分積金",""],
+["u1-27",1,"旗本・御家人が札差に負っていた借金の一部を帳消しにした政策は？","棄捐令",""],
+["u1-28",1,"松平定信の政治の基本方針を一言でいうと？","倹約と農村の立て直し","支出を抑え、農村や武士の生活を立て直そうとした。"],
+["u1-29",1,"田沼政治と寛政の改革の「財政再建の方法」の違いは？","田沼＝商業活動から収入を増やす／定信＝支出を抑え農村・武士を立て直す",""],
+["u1-30",1,"寛政の改革で、昌平坂学問所において朱子学を正学とし、他の学問の講義を禁じたことを何という？","寛政異学の禁",""],
+["u1-31",1,"寛政の改革の出版統制で弾圧された洒落本作家と黄表紙作家は？","山東京伝（洒落本）・恋川春町（黄表紙）",""],
+["u1-32",1,"海防の必要性を説き、『海国兵談』を著して処罰された人物は？","林子平",""],
+["u1-33",1,"熊本藩で財政再建と人材育成を進めた藩主は？","細川重賢",""],
+["u1-34",1,"米沢藩で倹約・産業振興・人材育成に取り組んだ藩主は？","上杉鷹山",""],
+["u1-35",1,"幕府と藩の改革に共通する課題は？","財政難・農村の荒廃・社会不安を解決し、支配を安定させること",""],
+["u1-36",1,"藩の改革で共通して行われたことは？","倹約・人材登用・特産品の生産や販売",""],
+
+/* ===== 単元2：天保の改革と化政文化 NO.44 ===== */
+["u2-01",2,"1792年、根室に来航し漂流民を送り届けたロシアの使節は？","ラクスマン",""],
+["u2-02",2,"1798年、択捉島を探査した人物は？","近藤重蔵",""],
+["u2-03",2,"1804年、長崎に来航して通商を求めたロシアの使節は？","レザノフ",""],
+["u2-04",2,"1807年、幕府が直轄地としたのはどこ？","全蝦夷地","松前奉行の支配下に置いた。"],
+["u2-05",2,"1808年、樺太などを探検した人物は？","間宮林蔵",""],
+["u2-06",2,"1808年、長崎に侵入し、オランダ商館員を人質にしたイギリス船は？","フェートン号",""],
+["u2-07",2,"1825年、外国船を原則として撃退する方針を定めた法令は？","異国船打払令",""],
+["u2-08",2,"1837年、浦賀に来航し、砲撃されたアメリカ船は？","モリソン号",""],
+["u2-09",2,"1839年、渡辺崋山・高野長英らが処罰された事件は？","蛮社の獄",""],
+["u2-10",2,"モリソン号は何のために日本に来航したか？","日本人漂流民を送り届けるため","幕府は異国船打払令に基づいて砲撃した。"],
+["u2-11",2,"異国船を追い払う方針は、日本にとってどのような問題を生んだか？","外国の情報を得る機会を失い、無用な衝突を招くこと",""],
+["u2-12",2,"11代将軍で、約50年にわたり将軍の座にあり、退いた後も大御所として影響力を持った人物は？","徳川家斉",""],
+["u2-13",2,"関東の治安を取り締まるために幕府が設置した職は？","関東取締出役",""],
+["u2-14",2,"1830年代、米不足と米価の高騰をもたらした飢饉は？","天保の飢饉",""],
+["u2-15",2,"1837年、大坂で貧しい人々を救おうと蜂起した陽明学者は？","大塩平八郎",""],
+["u2-16",2,"1837年、越後柏崎で乱を起こした人物は？","生田万",""],
+["u2-17",2,"天保の改革を行った12代将軍は？","徳川家慶",""],
+["u2-18",2,"天保の改革を主導した老中は？","水野忠邦",""],
+["u2-19",2,"天保の改革で、ぜいたくを禁じ、風俗を取り締まった法令は？","倹約令",""],
+["u2-20",2,"天保の改革で、江戸への流入を制限し、人々を農村へ帰した政策は？","人返し令",""],
+["u2-21",2,"天保の改革で、物価高騰の原因とされた商人の独占をなくすために行われた政策は？","株仲間の解散",""],
+["u2-22",2,"天保の改革で、江戸・大坂周辺の大名領を幕府の直轄地にしようとして失敗した政策は？","上知令",""],
+["u2-23",2,"天保の改革が失敗した理由は？","商工業者や武士層の反発が強く、上知令への反対も激しかったため",""],
+["u2-24",2,"薩摩藩で、黒砂糖の専売や琉球貿易により財政を再建した人物は？","調所広郷",""],
+["u2-25",2,"長州藩で、借金整理と下関の貿易により財政を立て直した人物は？","村田清風",""],
+["u2-26",2,"肥前藩で、陶磁器の専売や大砲製造を進めた藩主は？","鍋島直正",""],
+["u2-27",2,"伊豆韮山代官として反射炉を建設し、洋式砲術の訓練を行った人物は？","江川英龍（江川坦庵）",""],
+["u2-28",2,"雄藩の改革が幕末において持った意味は？","幕府に代わって政治を動かす力をつけたこと",""],
+["u2-29",2,"化政文化を担った中心は？","江戸・大坂・京都などの都市の町人や庶民",""],
+["u2-30",2,"天明期に活躍した俳人は？","与謝蕪村",""],
+["u2-31",2,"化政期に活躍し、身近な生き物や人々を詠んだ俳人は？","小林一茶",""],
+["u2-32",2,"庶民の生活や人間模様を短い言葉で表現したものは？","川柳",""],
+["u2-33",2,"社会を風刺する狂歌で知られる人物は？","大田南畝",""],
+["u2-34",2,"浄瑠璃『菅原伝授手習鑑』の作者は？","竹田出雲ら",""],
+["u2-35",2,"歌舞伎『東海道四谷怪談』の作者は？","鶴屋南北",""],
+["u2-36",2,"鈴木春信が発展させた、多色刷りの版画は？","錦絵",""],
+["u2-37",2,"美人画で知られる人物は？","喜多川歌麿",""],
+["u2-38",2,"役者絵で知られる人物は？","東洲斎写楽",""],
+["u2-39",2,"『富嶽三十六景』の作者は？","葛飾北斎",""],
+["u2-40",2,"『東海道五十三次』の作者は？","歌川広重",""],
+["u2-41",2,"京都で活躍し、弟子たちが四条派を発展させた写生画の画家は？","呉春",""],
+["u2-42",2,"中国の南画の影響を受けた文人画で活躍した2人は？","池大雅・与謝蕪村",""],
+["u2-43",2,"洋風画・銅版画で知られる3人は？","平賀源内・亜欧堂田善・司馬江漢",""],
+["u2-44",2,"化政文化が広がった背景を、「都市」「出版」「庶民」「娯楽」の語を使って説明せよ。","都市に人口が集まり、出版を通じて庶民が娯楽として文化を楽しむようになった。",""]
+);
+/* ===== 単元3：新しい学問と思想 NO.45 ===== */
+Q.push(
+["u3-01",3,"国学とは何か？","日本の古典を研究し、日本独自の考え方を探ろうとする学問",""],
+["u3-02",3,"国学の先駆者で、日本の古典や歴史を研究し、日本固有の精神を明らかにしようとした人物は？","契沖",""],
+["u3-03",3,"『国意考』を著し、日本古来の考え方を探究した人物は？","賀茂真淵",""],
+["u3-04",3,"『古事記』を詳しく研究し、『古事記伝』を完成させた人物は？","本居宣長",""],
+["u3-05",3,"本居宣長の考えを受け継ぎ、尊王の復古神道を説いた人物は？","平田篤胤",""],
+["u3-06",3,"和学講談所を開き、『群書類従』を完成させた人物は？","塙保己一",""],
+["u3-07",3,"蘭学とは何か？","オランダ語を通して、西洋の医学や科学を学ぶ学問",""],
+["u3-08",3,"『西洋紀聞』『采覧異言』を著した人物は？","新井白石","※プリントは西川如見と並べて記すが、この2書は新井白石の著作。"],
+["u3-09",3,"8代将軍徳川吉宗が洋書の輸入制限を緩和したことで、オランダ語を学んだ2人は？","青木昆陽・野呂元丈",""],
+["u3-10",3,"1774年に『解体新書』を翻訳した2人は？","杉田玄白・前野良沢",""],
+["u3-11",3,"『蘭学階梯』を著した人物は？","大槻玄沢",""],
+["u3-12",3,"『ハルマ和解』を編さんした人物は？","稲村三伯",""],
+["u3-13",3,"エレキテルと呼ばれる摩擦発電器の実験などを行った人物は？","平賀源内",""],
+["u3-14",3,"精密な測量をもとに『大日本沿海輿地全図』を作成した人物は？","伊能忠敬",""],
+["u3-15",3,"シーボルト事件とは何か？","オランダ商館医シーボルトが、日本地図を国外に持ち出そうとして処罰された事件",""],
+["u3-16",3,"蘭学の発達によって、社会に広がった知識は？","医学・科学・地理などの知識",""],
+["u3-17",3,"幕府が聖堂学問所を改めて設置し、朱子学を正学として奨励した学校は？","昌平坂学問所",""],
+["u3-18",3,"藩が武士のために設けた教育機関を何という？","藩学",""],
+["u3-19",3,"藩士や庶民のための教育機関を何という？","郷学","岡山藩の閑谷学校が代表例。"],
+["u3-20",3,"大坂の町人の出資によって設立された学問所は？","懐徳堂",""],
+["u3-21",3,"豊後日田で広瀬淡窓が開いた私塾は？","咸宜園",""],
+["u3-22",3,"庶民が読み書き・そろばんなどを学んだ教育施設は？","寺子屋",""],
+["u3-23",3,"石田梅岩が始め、商人の道徳や仕事への姿勢を説いた思想は？","心学",""],
+["u3-24",3,"江戸時代に学問が広がった背景は？","商業の発達により、読み書きや計算の必要性が高まったこと",""],
+
+/* ===== 単元4：市民革命と産業革命 NO.46 ===== */
+["u4-01",4,"市民革命とは何か？","国王の強い権力を制限し、人々の自由や権利を大切にする社会をつくろうとした革命",""],
+["u4-02",4,"17〜18世紀に市民革命が起こった国は？","イギリス・アメリカ・フランス",""],
+["u4-03",4,"清教徒革命（1642〜1649年）で議会側を指導した人物は？","クロムウェル",""],
+["u4-04",4,"清教徒革命の結果、国王はどうなったか？","処刑され、共和政が実現した",""],
+["u4-05",4,"名誉革命が起こった年は？","1688年",""],
+["u4-06",4,"1689年、議会が定め、国王の権力を制限した文書は？","権利の章典",""],
+["u4-07",4,"18世紀前半、議会の多数党が内閣を組織し、議会に責任を負う制度は？","責任内閣制",""],
+["u4-08",4,"「国王は君臨すれども統治せず」とは何を表すか？","議会政治の原則が確立したこと",""],
+["u4-09",4,"アメリカ独立戦争が起こった年は？","1775年","1783年まで続いた。"],
+["u4-10",4,"1776年、植民地側が発表した文書は？","独立宣言",""],
+["u4-11",4,"1787年に制定されたアメリカの憲法は？","合衆国憲法",""],
+["u4-12",4,"アメリカの初代大統領は？","ワシントン",""],
+["u4-13",4,"「代表なくして課税なし」とは、どのような主張か？","政治に意見を反映する代表がいないのに、税金を払う必要はないという主張",""],
+["u4-14",4,"人々の権利を守らない政府に対して、人々は政府を変える権利を持つと主張した思想家は？","ジョン＝ロック",""],
+["u4-15",4,"フランス革命が起こった年は？","1789年",""],
+["u4-16",4,"フランス革命前、国王が召集した身分制の議会は？","三部会",""],
+["u4-17",4,"1789年、平民を中心とする第三身分が結成した議会は？","国民議会",""],
+["u4-18",4,"フランス革命の始まりとなった、パリ市民が襲った監獄は？","バスティーユ監獄",""],
+["u4-19",4,"国民議会が封建的な身分制度を廃止し、発表した文書は？","人権宣言",""],
+["u4-20",4,"人権宣言で示された考え方は？","人間は自由で平等な権利を持つということ",""],
+["u4-21",4,"フランス革命後、軍人から皇帝となった人物は？","ナポレオン",""],
+["u4-22",4,"ナポレオンが失敗した遠征は？","ロシア遠征",""],
+["u4-23",4,"ナポレオンは、革命の考え方をどのように広めたか？","戦争で領土を広げるとともに、革命で生まれた法律や制度を各地に広めた",""],
+["u4-24",4,"啓蒙思想とは何か？","人間の理性を重視し、自由・平等・人権などを主張する考え方",""],
+["u4-25",4,"権力を分けて、権力の乱用を防ぐ三権分立を主張した人物は？","モンテスキュー",""],
+["u4-26",4,"人々の合意によって政治を行う社会契約説を主張した人物は？","ルソー",""],
+["u4-27",4,"自由な経済活動を重視した人物は？","アダム＝スミス",""],
+["u4-28",4,"産業革命とは何か？","18世紀後半のイギリスで始まった、手作業中心の生産から、機械を使った大量生産への変化",""],
+["u4-29",4,"産業革命後のイギリスの呼び名は？","「世界の工場」",""],
+["u4-30",4,"蒸気機関を改良した人物は？","ワット",""],
+["u4-31",4,"産業革命がイギリスで始まった理由は？","市民革命後に資本家の力が強まり、海外貿易で市場を確保し、綿織物の需要が高まったこと",""],
+["u4-32",4,"産業革命によって成立した、生産手段を持つ資本家が利益を得る社会は？","資本主義社会",""],
+["u4-33",4,"産業革命が社会に与えた影響を3つ挙げよ。","資本主義社会の成立・工業都市への人口集中・資本家と労働者の対立",""],
+["u4-34",4,"資本家と労働者の対立から生まれたものは？","労働組合・労働運動、社会主義思想",""],
+["u4-35",4,"産業革命は19世紀にどの国へ広がったか？","フランス・ドイツ・アメリカ",""],
+["u4-36",4,"『ファウスト』の作者は？","ゲーテ",""],
+["u4-37",4,"『戦争と平和』の作者は？","トルストイ",""],
+["u4-38",4,"『人形の家』の作者は？","イプセン",""],
+["u4-39",4,"『アンクル・トムの小屋』の作者は？","ストウ夫人",""],
+["u4-40",4,"『落穂拾い』を描いた画家は？","ミレー",""],
+["u4-41",4,"交響曲などを作曲した人物は？","ベートーヴェン",""],
+["u4-42",4,"万有引力の法則を発見した人物は？","ニュートン",""],
+["u4-43",4,"進化論を唱えた人物は？","ダーウィン",""],
+["u4-44",4,"電灯・蓄音機などの発明・改良を行った人物は？","エジソン",""],
+["u4-45",4,"『法の精神』を著した人物は？","モンテスキュー",""],
+["u4-46",4,"『社会契約論』を著した人物は？","ルソー",""],
+["u4-47",4,"『国富論』を著した人物は？","アダム＝スミス",""],
+["u4-48",4,"『共産党宣言』を著した2人は？","マルクス・エンゲルス",""]
+);
+/* ===== 単元5：アジアの植民地化 NO.47 ===== */
+Q.push(
+["u5-01",5,"フィリピンを支配した国は？","スペイン",""],
+["u5-02",5,"インドネシアを支配した国は？","オランダ",""],
+["u5-03",5,"インドシナ半島で、タイを除いて植民地とした国は？","フランス",""],
+["u5-04",5,"ビルマとマレー半島を支配した国は？","イギリス",""],
+["u5-05",5,"タイが東南アジアの中で植民地にならず、独立を保てた理由は？","イギリスとフランスの勢力がぶつかる緩衝地帯になったから",""],
+["u5-06",5,"アヘン戦争が起こった年は？","1840年",""],
+["u5-07",5,"アヘン戦争で勝利した国は？","イギリス",""],
+["u5-08",5,"アヘン戦争後、清が結んだ条約は？","南京条約",""],
+["u5-09",5,"南京条約の主な内容は？","上海などの開港と、香港のイギリスへの割譲",""],
+["u5-10",5,"アヘン戦争が起こった背景は？","イギリスが茶の代金を、インド産アヘンの中国への輸出で支払っていたこと",""],
+["u5-11",5,"太平天国の乱が起こった年は？","1851年",""],
+["u5-12",5,"太平天国の乱を起こした人物は？","洪秀全",""],
+["u5-13",5,"太平天国が掲げた主張は？","土地の平等な分配など","農民の支持を集めたが、清の軍隊などによって鎮圧された。"],
+["u5-14",5,"アロー号事件をきっかけに起こった戦争は？","アロー戦争","1856〜1860年。"],
+["u5-15",5,"アロー戦争で清を攻撃した国は？","イギリス・フランス",""],
+["u5-16",5,"アロー戦争の結果、清はどうなったか？","イギリス・フランスなどに対して、さらに多くの権益を認めさせられた",""],
+
+/* ===== 単元6：開国と政局の転換 NO.48 ===== */
+["u6-01",6,"1840年、イギリスが清との戦争に勝利した戦争は？","アヘン戦争",""],
+["u6-02",6,"清がアヘン戦争に敗北して結んだ条約は？","南京条約",""],
+["u6-03",6,"外国船に薪水を与えて追い払う方針を定めた法令は？","薪水給与令",""],
+["u6-04",6,"1844年、日本に開国を勧めたヨーロッパの国王は？","オランダ国王","幕府は勧めを拒否した。"],
+["u6-05",6,"1846年、浦賀に来航して開国を求めたアメリカの使節は？","ビッドル",""],
+["u6-06",6,"1853年、浦賀に来航したアメリカの東インド艦隊司令長官は？","ペリー",""],
+["u6-07",6,"ペリーが幕府に渡した書簡は？","フィルモア大統領の国書",""],
+["u6-08",6,"黒船が日本の人々に与えた衝撃は？","黒い船体と蒸気船の姿",""],
+["u6-09",6,"日米和親条約を結んだ老中は？","阿部正弘",""],
+["u6-10",6,"日米和親条約が結ばれた年は？","1854年",""],
+["u6-11",6,"日米和親条約で開港された港は？","下田・箱館",""],
+["u6-12",6,"日米和親条約の主な内容は？","薪水・食料の供給、遭難した船の乗組員の救助、アメリカに一方的な最恵国待遇を認めること",""],
+["u6-13",6,"日露和親条約を結んだロシアの使節は？","プチャーチン",""],
+["u6-14",6,"日露和親条約で国境を定めた島は？","択捉島と得撫島の間",""],
+["u6-15",6,"日露和親条約で残された問題は？","樺太の国境","樺太には両国の人が住むことを認めた。"],
+["u6-16",6,"阿部正弘の安政の改革で行った3つの政策は？","朝廷への報告と諸大名への意見聴取、徳川斉昭らの登用、品川台場・講武所・海軍伝習所の設置",""],
+["u6-17",6,"安政の改革で、品川沖に築かれた台場は？","品川台場（砲台）",""],
+["u6-18",6,"日米修好通商条約を結んだ大老は？","井伊直弼",""],
+["u6-19",6,"日米修好通商条約の交渉相手は？","ハリス","アメリカの総領事。"],
+["u6-20",6,"日米修好通商条約の調印について、特に問題とされた点は？","天皇の許可（勅許）を得ないまま調印したこと",""],
+["u6-21",6,"日米修好通商条約で開港された港は？","神奈川・長崎・新潟・兵庫",""],
+["u6-22",6,"日米修好通商条約で認めた、外国人が日本の法律で裁かれない権利は？","治外法権",""],
+["u6-23",6,"日米修好通商条約で認めなかった権利は？","関税自主権",""],
+["u6-24",6,"1858年に結ばれた5か国との条約をまとめて何という？","安政の五カ国条約",""],
+["u6-25",6,"なぜ安政の五カ国条約は不平等条約といわれるのか？","治外法権を認め、関税自主権がなかったため",""],
+["u6-26",6,"貿易が始まった年と、その港は？","1859年、長崎・箱館・横浜",""],
+["u6-27",6,"主な輸出品は？","生糸・茶・蚕卵紙・海産物",""],
+["u6-28",6,"主な輸入品は？","毛織物・綿織物・軍需品",""],
+["u6-29",6,"生糸が輸出されたことで、国内に起きた問題は？","国内の綿業・絹織物業への影響と、生糸価格の上昇",""],
+["u6-30",6,"1860年に幕府が出した、物資の江戸回送を命じた法令は？","五品江戸廻送令",""],
+["u6-31",6,"貿易開始後に物価が上昇した原因は？","輸出の増加と買い占めによる品不足、金銀の交換比率の違いによる金の流出",""],
+["u6-32",6,"1860年に行われた貨幣改鋳は？","万延貨幣改鋳","物価上昇に拍車をかけた。"],
+["u6-33",6,"物価上昇に対して起こった、外国を追い払おうとする運動は？","攘夷運動",""],
+["u6-34",6,"13代将軍・徳川家定の後継者をめぐる2つの派閥は？","一橋派と南紀派",""],
+["u6-35",6,"一橋派が次期将軍に推した人物は？","一橋慶喜",""],
+["u6-36",6,"南紀派が次期将軍に推した人物は？","徳川慶福（のちの徳川家茂）",""],
+["u6-37",6,"井伊直弼が反対派の公家・大名・志士を厳しく処罰した事件は？","安政の大獄","1858〜1859年。"],
+["u6-38",6,"1860年、水戸浪士らが井伊直弼を暗殺した事件は？","桜田門外の変",""],
+["u6-39",6,"開国後の物価上昇や政治対立がもたらしたものは？","幕府への不満の高まり",""]
+);
+
+/* ================= アプリ本体 ================= */
+const UNITS = [
+  {id:1, code:"NO.43", name:"幕政の改革", short:"幕政改革", color:"var(--u1)"},
+  {id:2, code:"NO.44", name:"天保の改革と化政文化", short:"天保・化政", color:"var(--u2)"},
+  {id:3, code:"NO.45", name:"新しい学問と思想", short:"学問・思想", color:"var(--u3)"},
+  {id:4, code:"NO.46", name:"市民革命と産業革命", short:"市民・産業革命", color:"var(--u4)"},
+  {id:5, code:"NO.47", name:"アジアの植民地化", short:"アジア分割", color:"var(--u5)"},
+  {id:6, code:"NO.48", name:"開国と政局の転換", short:"開国", color:"var(--u6)"}
+];
+const BY_ID = {};
+UNITS.forEach(u => BY_ID[u.id] = u);
+const TOTAL = Q.length;
+
+const KEY = "nihonshi-quiz-v1";
+let S = {ok:{}, ng:{}, seen:{}, order:"random", units:[1,2,3,4,5,6]};
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const d = JSON.parse(raw);
+    if (d && typeof d === "object") {
+      S.ok = d.ok || {}; S.ng = d.ng || {}; S.seen = d.seen || {};
+      S.order = d.order === "seq" ? "seq" : "random";
+      if (Array.isArray(d.units) && d.units.length) S.units = d.units.filter(n => BY_ID[n]);
+    }
+  }
+} catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+const $ = id => document.getElementById(id);
+const el = {
+  views: {home:$("view-home"), study:$("view-study"), result:$("view-result")},
+  eras:$("eras"), stOk:$("st-ok"), stNg:$("st-ng"), stNew:$("st-new"),
+  startCount:$("start-count"), reviewCount:$("review-count"),
+  cardUnit:$("card-unit"), cardUnitName:$("card-unitname"), counter:$("counter"),
+  bar:$("progress-bar"), card:$("card"), tag:$("tag-mode"), q:$("qtext"),
+  a:$("atext"), note:$("anote"), stamp:$("stamp"),
+  reveal:$("btn-reveal"), judge:$("judge"), ok:$("btn-ok"), ng:$("btn-ng"),
+  resRate:$("res-rate"), resOk:$("res-ok"), resNg:$("res-ng"), resTitle:$("res-title"),
+  resReviewCount:$("res-review-count"),
+  sheet:$("sheet"), chips:$("unit-chips"), orderSeg:$("order-seg"),
+  toast:$("toast")
+};
+
+let queue = [], idx = 0, mode = "study", revealed = false, locked = false;
+let session = {ok:0, ng:0};
+let last = null;
+
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pool(){ return Q.filter(q => S.units.includes(q[1])); }
+function ngList(){ return Q.filter(q => S.ng[q[0]]); }
+function show(view){
+  Object.keys(el.views).forEach(k => el.views[k].classList.toggle("active", k === view));
+  window.scrollTo(0, 0);
+}
+function toast(msg){
+  el.toast.textContent = msg;
+  el.toast.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.toast.classList.remove("show"), 1800);
+}
+
+/* ---------- ホーム ---------- */
+function renderEras(){
+  el.eras.innerHTML = "";
+  UNITS.forEach(u => {
+    const qs = Q.filter(q => q[1] === u.id);
+    const ok = qs.filter(q => S.ok[q[0]]).length;
+    const on = S.units.includes(u.id);
+    const b = document.createElement("button");
+    b.className = "era " + (on ? "on" : "off");
+    b.style.setProperty("--c", u.color);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", u.code + " " + u.name + " " + ok + "/" + qs.length);
+    b.innerHTML = '<span class="code">' + u.code + '</span><span class="nm">' + u.short + '</span>'
+      + '<span class="bar"><i style="width:' + (qs.length ? Math.round(ok / qs.length * 100) : 0) + '%"></i></span>';
+    b.addEventListener("click", () => toggleUnit(u.id));
+    el.eras.appendChild(b);
+  });
+}
+function toggleUnit(id){
+  if (S.units.includes(id)){
+    if (S.units.length === 1){ toast("単元をすべて外すことはできません"); return; }
+    S.units = S.units.filter(n => n !== id);
+    toast(BY_ID[id].code + " を出題から外しました");
+  } else {
+    S.units.push(id); S.units.sort((a,b) => a - b);
+    toast(BY_ID[id].code + " を出題に加えました");
+  }
+  save(); renderEras(); renderChips(); updateHome();
+}
+function updateHome(){
+  const ok = Q.filter(q => S.ok[q[0]]).length;
+  const ng = ngList().length;
+  const seen = Object.keys(S.seen).length;
+  el.stOk.textContent = ok;
+  el.stNg.textContent = ng;
+  el.stNew.textContent = Math.max(0, TOTAL - seen);
+  el.startCount.textContent = "全" + pool().length + "問";
+  el.reviewCount.textContent = ng;
+  $("btn-review").disabled = ng === 0;
+  $("btn-review").style.opacity = ng === 0 ? .45 : 1;
+}
+
+/* ---------- 学習 ---------- */
+function start(nextMode){
+  const base = nextMode === "review" ? ngList() : pool();
+  if (!base.length){ toast(nextMode === "review" ? "復習する問題がありません" : "出題できる問題がありません"); return; }
+  mode = nextMode;
+  last = {mode: nextMode, units: S.units.slice()};
+  queue = base.slice();
+  if (S.order === "random") shuffle(queue);
+  idx = 0; session = {ok:0, ng:0};
+  show("study");
+  renderCard();
+}
+function renderCard(){
+  const q = queue[idx];
+  visible(q);
+  el.counter.textContent = (idx + 1) + " / " + queue.length;
+  el.bar.style.width = Math.round(idx / queue.length * 100) + "%";
+}
+function visible(q){
+  const u = BY_ID[q[1]];
+  el.card.style.setProperty("--c", u.color);
+  el.cardUnit.textContent = u.code;
+  el.cardUnitName.textContent = u.name;
+  el.tag.textContent = mode === "review" ? "復習" : "一問一答";
+  el.tag.classList.toggle("rev", mode === "review");
+  el.q.textContent = q[2];
+  el.a.textContent = q[3];
+  el.note.textContent = q[4] || "";
+  el.note.style.display = q[4] ? "block" : "none";
+  el.card.classList.remove("revealed");
+  el.judge.classList.remove("on");
+  el.reveal.style.display = "";
+  el.stamp.classList.remove("show");
+  revealed = false; locked = false;
+}
+function reveal(){
+  if (revealed) return;
+  revealed = true;
+  el.card.classList.add("revealed");
+  el.judge.classList.add("on");
+  el.reveal.style.display = "none";
+  el.bar.style.width = Math.round((idx + 1) / queue.length * 100) + "%";
+}
+function judge(isOk){
+  if (!revealed || locked) return;
+  locked = true;
+  const id = queue[idx][0];
+  S.seen[id] = 1;
+  if (isOk){
+    S.ok[id] = 1; delete S.ng[id]; session.ok++;
+    el.stamp.classList.add("show");
+  } else {
+    S.ng[id] = 1; delete S.ok[id]; session.ng++;
+  }
+  save();
+  setTimeout(() => {
+    idx++;
+    if (idx >= queue.length) finish();
+    else renderCard();
+  }, isOk ? 620 : 260);
+}
+function finish(){
+  el.bar.style.width = "100%";
+  const n = session.ok + session.ng;
+  const rate = n ? Math.round(session.ok / n * 100) : 0;
+  el.resRate.innerHTML = rate + "<span>%</span>";
+  el.resOk.textContent = session.ok;
+  el.resNg.textContent = session.ng;
+  el.resTitle.textContent = rate >= 90 ? "よくできました" : rate >= 70 ? "あと少しで定着" : "復習で固めよう";
+  el.resReviewCount.textContent = ngList().length;
+  $("btn-res-review").disabled = ngList().length === 0;
+  show("result");
+  updateHome();
+}
+
+/* ---------- 設定 ---------- */
+function renderChips(){
+  el.chips.innerHTML = "";
+  UNITS.forEach(u => {
+    const b = document.createElement("button");
+    b.className = "chip " + (S.units.includes(u.id) ? "on" : "");
+    b.textContent = u.code + " " + u.short;
+    b.addEventListener("click", () => toggleUnit(u.id));
+    el.chips.appendChild(b);
+  });
+  [...el.orderSeg.children].forEach(b => b.classList.toggle("on", b.dataset.order === S.order));
+}
+
+/* ---------- イベント ---------- */
+$("btn-start").addEventListener("click", () => start("study"));
+$("btn-review").addEventListener("click", () => start("review"));
+$("btn-back").addEventListener("click", () => { show("home"); updateHome(); });
+$("btn-reveal").addEventListener("click", reveal);
+$("btn-ok").addEventListener("click", () => judge(true));
+$("btn-ng").addEventListener("click", () => judge(false));
+$("btn-home2").addEventListener("click", () => { show("home"); updateHome(); });
+$("btn-again").addEventListener("click", () => {
+  if (!last) return;
+  const units = S.units;
+  if (last.mode === "study") S.units = last.units;
+  start(last.mode);
+  S.units = units;
+});
+$("btn-res-review").addEventListener("click", () => start("review"));
+$("btn-settings").addEventListener("click", () => { el.sheet.classList.add("open"); renderChips(); });
+document.querySelectorAll("[data-close]").forEach(n => n.addEventListener("click", () => el.sheet.classList.remove("open")));
+el.orderSeg.addEventListener("click", e => {
+  const b = e.target.closest("button[data-order]");
+  if (!b) return;
+  S.order = b.dataset.order; save(); renderChips();
+});
+$("btn-reset").addEventListener("click", () => {
+  if (!confirm("学習の記録（覚えた・要復習）をすべて消します。よろしいですか？")) return;
+  S.ok = {}; S.ng = {}; S.seen = {};
+  save(); renderEras(); updateHome(); toast("記録を消しました");
+});
+document.addEventListener("keydown", e => {
+  if (!el.views.study.classList.contains("active")) return;
+  if (e.key === " " || e.key === "Enter"){
+    e.preventDefault();
+    if (!revealed) reveal();
+  } else if (revealed && (e.key === "1" || e.key === "ArrowLeft")) judge(false);
+  else if (revealed && (e.key === "2" || e.key === "ArrowRight")) judge(true);
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
+
+renderEras(); renderChips(); updateHome();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
